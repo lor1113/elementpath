@@ -11,6 +11,8 @@ from typing import Any
 
 from elementpath.helpers import collapse_white_spaces, Patterns, LazyPattern
 from .any_types import AnyAtomicType
+from typing_extensions import Self
+
 
 __all__ = ['NormalizedString', 'XsdToken', 'Name', 'NCName',
            'NMToken', 'Id', 'Idref', 'Language', 'Entity']
@@ -20,7 +22,7 @@ class NormalizedString(str, AnyAtomicType):
     name = 'normalizedString'
     pattern = LazyPattern('^[^\t\r]*$')
 
-    def __new__(cls, obj: Any) -> 'NormalizedString':
+    def __new__(cls, obj: Any) -> Self:
         try:
             return super().__new__(cls, Patterns.normalize.sub(' ', obj))
         except TypeError:
@@ -37,7 +39,7 @@ class XsdToken(NormalizedString):
     name = 'token'
     pattern = LazyPattern(r'^[\S\xa0]*(?: [\S\xa0]+)*$')
 
-    def __new__(cls, value: Any) -> 'XsdToken':
+    def __new__(cls, value: Any) -> Self:
         if not isinstance(value, str):
             value = str(value)
         else:
@@ -53,7 +55,7 @@ class Language(XsdToken):
     name = 'language'
     pattern = LazyPattern(r'^[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*$')
 
-    def __new__(cls, value: Any) -> 'Language':
+    def __new__(cls, value: Any) -> Self:
         if isinstance(value, bool):
             value = 'true' if value else 'false'
         elif not isinstance(value, str):

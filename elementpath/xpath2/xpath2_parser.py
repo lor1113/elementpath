@@ -96,9 +96,8 @@ class XPath2Parser(XPath1Parser):
     }
 
     literals_pattern = re.compile(
-        r"""(?:'[^']*?)\:\)|'(?:[^']|'')*'|"(?:[^"]|"")*"|(?:\d+|\.\d+)(?:\.\d*)?(?:[Ee][+-]?\d+)?"""
+        r"""(?:'[^']*?)\:\)|'(?:[^']|'')*'|"(?:[^"]|"")*"|(?:\d+|\.\d+)(?:\.\d*)?(?:[Ee][+-]?\d+)?""" # noqa E501
     )
-
 
     function_signatures: dict[tuple[QName, int], str] = XPath1Parser.function_signatures.copy()
     namespaces: dict[str, str]

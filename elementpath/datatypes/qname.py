@@ -11,7 +11,6 @@ from typing import Any, Optional, cast, TypeVar
 
 from elementpath.aliases import XPathParserType
 from elementpath.helpers import LazyPattern
-from typing_extensions import Self
 from .any_types import AnyAtomicType
 from .untyped import UntypedAtomic
 
@@ -52,7 +51,7 @@ class AbstractQName(AnyAtomicType):
 
     __slots__ = ('uri', 'qname', 'prefix', 'local_name')
 
-    def __new__(cls, *args: Any, **kwargs: Any) -> Self:
+    def __new__(cls, *args: Any, **kwargs: Any) -> 'AbstractQName':
         if cls.__name__ == 'Notation':
             raise TypeError("can't instantiate xs:NOTATION objects")
         return super().__new__(cls)
